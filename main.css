@@ -1,0 +1,157 @@
+/* === Общий стиль === */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff, #fbc2eb, #a6c0fe);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* === Шапка === */
+header {
+    background: inherit;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+/* === Основная часть === */
+main {
+    padding: 20px;
+    flex: 1;
+    overflow-x: auto; /* для горизонтальной прокрутки на маленьких экранах */
+}
+
+/* === Таблица с границами и margin === */
+table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+th, td {
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background: rgba(0, 119, 255, 0.8);
+    color: white;
+    font-size: 18px;
+}
+
+tr:nth-child(even) {
+    background: rgba(255,255,255,0.6);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.9);
+}
+
+/* === Фото в таблице крупнее === */
+img {
+    width: 300px;
+    height: 300px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+}
+
+/* === Подвал === */
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+    color: white;
+    background: inherit;
+}
+
+/* === Адаптивность для телефона === */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    th, td {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    img {
+        width: 150px;
+        height: 150px;
+    }
+
+    table {
+        width: 100%;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    footer {
+        font-size: 12px;
+        padding: 15px;
+    }
+}
+
+/* Для очень маленьких экранов (телефоны 5–6 дюймов) */
+/* === Очень маленькие экраны (например, 375x695) === */
+@media (max-width: 375px) {
+    h1 {
+        font-size: 18px;
+        padding: 10px 5px;
+    }
+
+    main {
+        padding: 8px;
+    }
+
+    table {
+        width: 100%;
+        margin: 15px auto;
+        border-radius: 15px;
+    }
+
+    th, td {
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    img {
+        width: 90px;
+        height: 90px;
+    }
+
+    footer {
+        font-size: 10px;
+        padding: 10px;
+    }
+}
